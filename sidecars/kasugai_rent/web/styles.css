@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+  background: #f4f6f8;
+  color: #1d2630;
+}
+
+body { margin: 0; }
+header {
+  background: linear-gradient(135deg, #102a43, #244b6b);
+  color: white;
+  padding: 24px 32px;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; opacity: .86; }
+main { max-width: 1180px; margin: 24px auto; padding: 0 16px; }
+.panel {
+  background: white;
+  border: 1px solid #d8e0e8;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgb(16 42 67 / 8%);
+}
+.warning { border-left: 5px solid #d9822b; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+label { display: block; font-weight: 600; margin: 10px 0; }
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 10px;
+  border: 1px solid #b9c6d2;
+  border-radius: 6px;
+  font: inherit;
+}
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:hover { background: #125585; }
+pre {
+  overflow: auto;
+  background: #101820;
+  color: #d7e5f2;
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 48px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border-bottom: 1px solid #e1e7ed; padding: 8px; vertical-align: top; text-align: left; }
+th { background: #eef3f7; position: sticky; top: 0; }
+a { color: #1769aa; }
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e7f4e8;
+  color: #176332;
+  font-weight: 700;
+}
+.best-card {
+  border: 1px solid #9ed1ae;
+  background: #f2fbf4;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { background: #101820; color: #e4edf5; }
+  .panel { background: #172431; border-color: #34485a; }
+  th { background: #233747; }
+  th, td { border-color: #34485a; }
+  input { background: #0e1720; color: #e4edf5; border-color: #43586b; }
+  .best-card { background: #173223; border-color: #39744a; }
+}

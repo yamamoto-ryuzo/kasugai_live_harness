@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "sidecars": [
+    {
+      "id": "kasugai_rent",
+      "type": "api-sidecar",
+      "path": "sidecars/kasugai_rent",
+      "port": 8420,
+      "start": "npm run start:rent",
+      "ui": "http://127.0.0.1:8420/",
+      "health": "http://127.0.0.1:8420/health",
+      "mcp": "http://127.0.0.1:8420/mcp",
+      "status": "mvp"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "kasugai_live_harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KASUGAI 同一思想アプリ/APIサイドカーの一括開発ハーネス",
+  "workspaces": [
+    "sidecars/*"
+  ],
+  "scripts": {
+    "start:rent": "npm run start --workspace @kasugai/kasugai-rent",
+    "test": "npm test --workspaces --if-present",
+    "test:rent": "npm test --workspace @kasugai/kasugai-rent",
+    "audit": "python scripts/security_audit.py --npm ."
+  }
+}

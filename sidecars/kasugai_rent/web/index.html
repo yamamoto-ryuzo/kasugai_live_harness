@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kasugai_rent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>kasugai_rent</h1>
+    <p>Chrome を自動起動して賃貸サイトを検索し、希望条件に近い物件を整理する実験サイドカー</p>
+  </header>
+
+  <main>
+    <section class="panel warning">
+      <strong>利用上の注意:</strong>
+      対象サイトの利用規約・robots 指示・アクセス頻度に従ってください。CAPTCHA・ログインが必要な場合は自動回避せず、起動したブラウザで人間が操作します。
+      現行 MVP では LIFULL HOME'S の物件リンク抽出に対応し、<code>searchUrl</code> 指定が最も安定します。
+    </section>
+
+    <section class="panel">
+      <h2>ブラウザ</h2>
+      <div class="row">
+        <button id="startBrowser">Chrome を起動</button>
+        <button id="stopBrowser">Chrome を終了</button>
+        <button id="refreshStatus">状態更新</button>
+      </div>
+      <pre id="browserStatus">未確認</pre>
+    </section>
+
+    <section class="panel">
+      <h2>検索条件</h2>
+      <form id="searchForm">
+        <label>検索 URL（推奨・任意）
+          <input name="searchUrl" placeholder="https://www.homes.co.jp/chintai/...">
+        </label>
+        <label>地域・キーワード
+          <input name="keyword" placeholder="例: 名古屋市 千種区 / 池下駅">
+        </label>
+        <div class="grid">
+          <label>家賃上限（円）<input name="maxRent" type="number" min="0" placeholder="100000"></label>
+          <label>最低面積（m²）<input name="minArea" type="number" min="0" step="0.1" placeholder="20"></label>
+          <label>駅徒歩上限（分）<input name="maxWalkMin" type="number" min="0" placeholder="10"></label>
+          <label>間取り<input name="layouts" placeholder="1K,1DK,1LDK"></label>
+          <label>最大件数<input name="maxResults" type="number" min="1" max="100" value="30"></label>
+          <label>最大ページ数<input name="maxPages" type="number" min="1" max="3" value="1"></label>
+        </div>
+        <button type="submit">検索ジョブを開始</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>ジョブ状態</h2>
+      <pre id="jobStatus">未実行</pre>
+    </section>
+
+    <section class="panel">
+      <h2>結果</h2>
+      <div id="best"></div>
+      <table id="results">
+        <thead>
+          <tr>
+            <th>順位</th><th>スコア</th><th>物件</th><th>家賃</th><th>間取り</th><th>面積</th><th>徒歩</th><th>理由</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

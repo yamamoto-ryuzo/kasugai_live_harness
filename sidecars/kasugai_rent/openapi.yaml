@@ -1,0 +1,155 @@
+openapi: 3.0.3
+info:
+  title: kasugai_rent API
+  version: 0.1.0
+  description: Chrome 自動制御による賃貸検索・抽出・スコアリング API。127.0.0.1 専用。
+servers:
+  - url: http://127.0.0.1:8420
+paths:
+  /health:
+    get:
+      summary: ヘルスチェック
+      responses:
+        '200':
+          description: サーバー状態
+  /api/v1/config:
+    get:
+      summary: サイドカー設定とブラウザ状態
+      responses:
+        '200':
+          description: 設定
+  /api/v1/sites:
+    get:
+      summary: 対応サイト一覧
+      responses:
+        '200':
+          description: サイト一覧
+  /api/v1/browser/status:
+    get:
+      summary: 制御ブラウザ状態
+      responses:
+        '200':
+          description: 状態
+  /api/v1/browser/start:
+    post:
+      summary: 制御 Chrome を起動
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                headless:
+                  type: boolean
+      responses:
+        '200':
+          description: 起動状態
+  /api/v1/browser/stop:
+    post:
+      summary: 制御 Chrome を終了
+      responses:
+        '200':
+          description: 終了状態
+  /api/v1/browser/open:
+    post:
+      summary: 制御 Chrome で URL を開く
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+              required: [url]
+      responses:
+        '200':
+          description: 開いたページ情報
+  /api/v1/browser/inspect:
+    get:
+      summary: 現在ページのタイトル・本文・フォーム・リンク情報を取得
+      responses:
+        '200':
+          description: ページ情報
+  /api/v1/search/run:
+    post:
+      summary: 賃貸検索ジョブを開始
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                site:
+                  type: string
+                  enum: [homes]
+                searchUrl:
+                  type: string
+                keyword:
+                  type: string
+                area:
+                  type: string
+                maxRent:
+                  type: number
+                minArea:
+                  type: number
+                maxWalkMin:
+                  type: number
+                layouts:
+                  oneOf:
+                    - type: string
+                    - type: array
+                      items:
+                        type: string
+                maxResults:
+                  type: number
+                maxPages:
+                  type: number
+      responses:
+        '202':
+          description: ジョブ開始
+        '400':
+          description: 入力不正
+  /api/v1/jobs:
+    get:
+      summary: ジョブ一覧
+      responses:
+        '200':
+          description: 一覧
+  /api/v1/jobs/{jobId}:
+    get:
+      summary: ジョブ状態・結果
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ジョブ
+        '404':
+          description: 未検出
+  /api/v1/jobs/{jobId}/retry:
+    post:
+      summary: needs_user/failed/completed ジョブを同じ条件で再実行
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '202':
+          description: 再実行開始
+        '404':
+          description: 未検出
+  /mcp:
+    post:
+      summary: MCP / JSON-RPC 2.0 エンドポイント
+      description: initialize / ping / tools/list / tools/call を提供します。
+      responses:
+        '200':
+          description: JSON-RPC 応答
