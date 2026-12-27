@@ -30,16 +30,27 @@ def main():
 
     tools = post_json("/mcp", {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     names = [tool["name"] for tool in tools["result"]["tools"]]
-    for required in ["server_info", "browser_status", "search_rentals", "job_status", "retry_job", "rest_request"]:
+    for required in ["rent_server_info", "rent_browser_status", "rent_search_rentals", "rent_job_status", "rent_retry_job", "rent_rest_request"]:
         assert required in names, names
+    # 公開名は全て rent_<操作> 規約
+    assert all(n.startswith("rent_") for n in names), names
 
     bridged = post_json("/mcp", {
         "jsonrpc": "2.0",
         "id": 3,
         "method": "tools/call",
-        "params": {"name": "rest_request", "arguments": {"path": "/health"}},
+        "params": {"name": "rent_rest_request", "arguments": {"path": "/health"}},
     })
     assert not bridged["result"].get("isError"), bridged
+
+    # 旧名（接頭辞なし）での呼び出しも受理される（段階的移行）
+    legacy = post_json("/mcp", {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {"name": "rest_request", "arguments": {"path": "/health"}},
+    })
+    assert not legacy["result"].get("isError"), legacy
     print(f"ok: health/mcp/tools/rest_bridge tools={len(names)}")
     return 0
 

@@ -41,8 +41,10 @@ test('mcp initialize and tools/list work', async () => {
   });
   const listBody = await list.json();
   const names = listBody.result.tools.map((tool) => tool.name);
-  assert.ok(names.includes('search_rentals'));
-  assert.ok(names.includes('rest_request'));
+  assert.ok(names.includes('rent_search_rentals'));
+  assert.ok(names.includes('rent_rest_request'));
+  // 公開名は全て rent_<操作> 規約
+  assert.ok(names.every((name) => name.startsWith('rent_')));
   await close(server);
 });
 

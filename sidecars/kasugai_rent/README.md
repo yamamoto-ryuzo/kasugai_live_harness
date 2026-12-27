@@ -30,18 +30,20 @@ npm run start:rent
 
 ## MCP ツール
 
-- `server_info`
-- `browser_status`
-- `start_browser`
-- `stop_browser`
-- `search_rentals`
-- `job_status`
-- `rest_request`
+ツール名は `rent_<操作>` 規約（旧名・接頭辞なしでの呼び出しも受理します）。
+
+- `rent_server_info`
+- `rent_browser_status`
+- `rent_start_browser`
+- `rent_stop_browser`
+- `rent_search_rentals`
+- `rent_job_status`
+- `rent_rest_request`
 
 ## 制約
 
 - 対象サイトの利用規約、robots、アクセス頻度に従うこと
-- CAPTCHA、ログイン、人間確認は自動回避しない。ジョブは `needs_user` になり、表示中ブラウザで人間が操作する。完了後は `POST /api/v1/jobs/{id}/retry` または MCP `retry_job` で同じ条件を再実行できる
+- CAPTCHA、ログイン、人間確認は自動回避しない。ジョブは `needs_user` になり、表示中ブラウザで人間が操作する。完了後は `POST /api/v1/jobs/{id}/retry` または MCP `rent_retry_job` で同じ条件を再実行できる
 - 物件抽出はサイト構造に依存する。構造変更時はサイト別アダプタを改善する
 - 現時点では問い合わせ・申込等の実世界副作用のある操作は実装しない
 

@@ -80,17 +80,17 @@ function toolText(id, value, isError = false) {
 function toolsDefinition() {
   return [
     {
-      name: 'server_info',
+      name: 'rent_server_info',
       description: 'kasugai_rent サーバーの名前・バージョン・ポート・対応サイトを取得します。',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false }
     },
     {
-      name: 'browser_status',
+      name: 'rent_browser_status',
       description: '制御用 Chrome の起動状態を取得します。',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false }
     },
     {
-      name: 'start_browser',
+      name: 'rent_start_browser',
       description: '賃貸検索用の制御 Chrome を起動します。既定は headed です。',
       inputSchema: {
         type: 'object',
@@ -99,12 +99,12 @@ function toolsDefinition() {
       }
     },
     {
-      name: 'stop_browser',
+      name: 'rent_stop_browser',
       description: '制御用 Chrome を終了します。',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false }
     },
     {
-      name: 'open_url',
+      name: 'rent_open_url',
       description: '制御用 Chrome で http/https URL を開きます。',
       inputSchema: {
         type: 'object',
@@ -114,12 +114,12 @@ function toolsDefinition() {
       }
     },
     {
-      name: 'inspect_page',
+      name: 'rent_inspect_page',
       description: '制御用 Chrome の現在ページについて、タイトル・URL・本文抜粋・入力欄・ボタン・リンク情報を取得します。',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false }
     },
     {
-      name: 'search_rentals',
+      name: 'rent_search_rentals',
       description: "LIFULL HOME'S 等の賃貸サイトを Chrome で検索し、物件を抽出してスコアリングするジョブを開始します。searchUrl または keyword/area を指定します。",
       inputSchema: {
         type: 'object',
@@ -139,7 +139,7 @@ function toolsDefinition() {
       }
     },
     {
-      name: 'job_status',
+      name: 'rent_job_status',
       description: '検索ジョブの状態・進捗・結果を取得します。',
       inputSchema: {
         type: 'object',
@@ -149,7 +149,7 @@ function toolsDefinition() {
       }
     },
     {
-      name: 'retry_job',
+      name: 'rent_retry_job',
       description: 'needs_user/failed になった検索ジョブを同じ条件で再実行します。CAPTCHA/ログインを人間が完了した後に使います。',
       inputSchema: {
         type: 'object',
@@ -159,7 +159,7 @@ function toolsDefinition() {
       }
     },
     {
-      name: 'rest_request',
+      name: 'rent_rest_request',
       description: 'このサーバー自身の /api/ または /health への loopback REST 呼び出しを行います。',
       inputSchema: {
         type: 'object',
@@ -211,6 +211,9 @@ export function createRentServer(options = {}) {
   }
 
   async function callTool(name, args = {}) {
+    // ツール名は tools/list で `rent_<操作>` 規約として公開する。
+    // 破壊的変更を避けるため、旧名（接頭辞なし）での呼び出しも受理する
+    if (name.startsWith('rent_')) name = name.slice('rent_'.length);
     if (name === 'server_info') {
       return {
         name: 'kasugai_rent',
